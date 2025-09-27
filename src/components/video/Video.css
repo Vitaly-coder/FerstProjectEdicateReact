@@ -1,0 +1,87 @@
+.video-hero {
+  position: relative;           /* внутренние элементы будут позиционироваться относительно этого блока */
+  width: 100%;                  /* занимает всю ширину контейнера */
+  padding-top: 56.25%;          /* создаём пропорцию 16:9 (высота = 56.25% от ширины) */
+  border-radius: 0.75rem;       /* скруглённые углы */
+  background-color: rgb(38 38 38); /* тёмно-серый фон */
+  display: grid;                /* используем CSS Grid */
+  place-items: center;          /* центрируем содержимое по горизонтали и вертикали */
+  overflow: hidden;             /* обрезаем всё, что выходит за границы */
+}
+
+/* Абсолютное позиционирование для постера, скелетона и кнопки Play */
+.video-hero > img,
+.video-hero > .poster-skeleton,
+.video-hero > .play-btn {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* картинка полностью заполняет контейнер, сохраняя пропорции */
+  transition: opacity 0.3s;      /* плавное появление */
+}
+.poster.hidden { opacity: 0; }   /* если hidden → прозрачность 0 */
+.poster.visible { opacity: 1; }  /* если visible → видимая */
+
+.poster-skeleton {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%); /* переливающийся фон */
+  background-size: 200% 100%; 
+  animation: shimmer 1.5s infinite; /* анимация «мерцания» */
+  border-radius: 0.75rem;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.play-btn {
+  margin: auto;                 /* центрируем кнопку */
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;           /* делаем круглую */
+  border: none;
+  font-size: 2rem;
+  color: white;
+  background: rgba(0, 0, 0, 0.6); /* полупрозрачный тёмный фон */
+  cursor: pointer;
+  transition: transform 0.2s;   /* плавное увеличение при наведении */
+}
+.play-btn:hover {
+  transform: scale(1.1);        /* чуть увеличивается */
+}
+
+.overlay {
+  position: absolute;
+  bottom: 1rem;                 /* приклеиваем снизу */
+  left: 1rem;                   /* и с отступом слева */
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.7); /* лёгкая тень для читаемости */
+}
+
+.lightbox {
+  position: fixed;              /* всегда поверх всего экрана */
+  inset: 0;                     /* растягиваем на весь экран */
+  background: rgba(0, 0, 0, 0.85); /* затемнение фона */
+  display: flex;
+  align-items: center;          /* центрируем видео по вертикали */
+  justify-content: center;      /* и по горизонтали */
+  z-index: 1000;                /* поверх всех элементов */
+}
+
+.lightbox-content {
+  position: relative;
+  width: 90%;                   /* ширина = 90% экрана */
+  max-width: 960px;             /* но не больше 960px */
+}
+
+.lightbox-video {
+  width: 100%;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6); /* тень вокруг видео */
+}

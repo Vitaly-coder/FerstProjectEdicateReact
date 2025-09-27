@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@layer components {
+  /* Заголовки */
+  .h1 { @apply text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight; }
+  .h2 { @apply text-2xl sm:text-3xl lg:text-4xl font-semibold; }
+  .h3 { @apply text-xl sm:text-2xl font-semibold; }
+
+  /* Параграфы */
+  .p  { @apply text-base sm:text-lg text-muted-foreground leading-relaxed; }
+  .lead { @apply text-lg sm:text-xl text-foreground/90; }
+  .muted { @apply text-sm text-muted-foreground; }
+
+  /* Ссылки */
+  .link { @apply text-primary underline-offset-4 hover:underline; }
+
+  /* Контейнер текста */
+  .prose-basic {
+    @apply space-y-4;
+  }
+  /* ❌ нельзя @apply h2 → пишем напрямую */
+  .prose-basic h2 { @apply text-2xl sm:text-3xl lg:text-4xl font-semibold mt-6; }
+  .prose-basic p  { @apply text-base sm:text-lg text-muted-foreground leading-relaxed; }
+}
