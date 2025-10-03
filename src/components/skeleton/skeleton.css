@@ -1,0 +1,31 @@
+/* Базовый прямоугольник-скелет */
+.skeleton {
+  background: #e5e7eb;               /* светло-серый */
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Эффект «шиммера» */
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+  animation: skeleton-shimmer 1.2s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Удержание пропорций под картинку (чтобы не прыгала высота) */
+.skeleton-aspect {
+  aspect-ratio: 16 / 9;              /* можно поменять на 1/1, 4/3 и т.д. */
+}
+
+/* На случай, если aspect-ratio не поддерживается (старые браузеры):
+   .skeleton-aspect-fallback { position: relative; }
+   .skeleton-aspect-fallback::before { content:""; display:block; padding-top:56.25%; }  16/9
+*/

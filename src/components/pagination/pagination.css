@@ -1,0 +1,33 @@
+.pagination-nav {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 40px;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination a {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.pagination a:hover {
+  background: #f0f0f0;
+}
+
+.pagination [aria-current="page"] {
+  background: #333;
+  color: #fff;
+  font-weight: bold;
+}

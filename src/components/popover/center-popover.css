@@ -1,0 +1,79 @@
+/* затемнение фона */
+.cp-modal::backdrop {
+  background: rgba(0,0,0,.45);
+}
+
+/* сам поповер — по центру */
+.cp-modal {
+  position: fixed;        /* важно: позволяем центрировать */
+  inset: 0;               /* растянули, а margin:auto центрирует контентный блок */
+  margin: auto;
+  width: min(90vw, 420px);
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  overflow: hidden;
+
+  /* анимация появления */
+  opacity: 0;
+  transform: translateY(6px) scale(.98);
+  transition: opacity .16s ease, transform .16s ease;
+}
+
+.cp-modal:popover-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* верхний «красный» блок */
+.cp-hero {
+  height: 120px;
+  background: #ef4444;           /* красный */
+}
+
+/* содержимое */
+.cp-body {
+  padding: 16px 16px 20px;
+}
+
+.cp-text {
+  margin: 0 0 10px 0;
+  line-height: 1.45;
+  color: #111827;
+  font-size: 16px;
+}
+
+.cp-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* кнопка-триггер (можешь заменить под свой стиль) */
+.btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+/* крестик закрытия */
+.cp-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  appearance: none;
+  border: none;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(2px);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 32px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
